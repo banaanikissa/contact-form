@@ -1,8 +1,26 @@
-import Form from "next/form";
+"use client";
+
+import { useRouter } from "next/navigation";
+import type { Contact } from "@/data/schema";
 
 export function ContactForm() {
+  const { push } = useRouter();
+
+  async function handleAction(formData: FormData) {
+    const contact = Object.fromEntries(formData) as Contact;
+    const response = await fetch("/api", {
+      method: "POST",
+      body: JSON.stringify(contact),
+    });
+    if (!response.ok) {
+      console.error("Something went wrong");
+      return;
+    }
+    push("/thanks?name=" + encodeURIComponent(contact.name));
+  }
+
   return (
-    <Form action="/thanks">
+    <form action={handleAction}>
       <div className="field">
         <label htmlFor="name">Your name</label>
         <input type="text" id="name" name="name" />
@@ -25,6 +43,6 @@ export function ContactForm() {
         <textarea id="notes" name="notes" />
       </div>
       <button type="submit">Submit</button>
-    </Form>
+    </form>
   );
 }
