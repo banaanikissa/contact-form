@@ -1,7 +1,13 @@
+"use server";
+
 import { createClient, type Client } from "@libsql/client";
+import { redirect } from "next/navigation";
 import type { Contact } from "./schema";
 
-export async function insertContact({ name, email, reason, notes }: Contact) {
+export async function insertContact(formData: FormData) {
+  const { name, email, reason, notes } = Object.fromEntries(
+    formData,
+  ) as Contact;
   let client: Client | undefined;
   let ok = true;
   try {
@@ -17,5 +23,7 @@ export async function insertContact({ name, email, reason, notes }: Contact) {
     ok = false;
   }
   client?.close();
-  return { ok };
+  if (ok) {
+    redirect(`/thanks?name=${encodeURIComponent(name)}`);
+  }
 }
