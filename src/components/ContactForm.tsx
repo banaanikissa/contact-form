@@ -1,6 +1,8 @@
+import Form from "next/form";
+
 export function ContactForm() {
   return (
-    <form>
+    <Form action="/thanks">
       <div className="field">
         <label htmlFor="name">Your name</label>
         <input type="text" id="name" name="name" />
@@ -23,6 +25,6 @@ export function ContactForm() {
         <textarea id="notes" name="notes" />
       </div>
       <button type="submit">Submit</button>
-    </form>
+    </Form>
   );
 }
